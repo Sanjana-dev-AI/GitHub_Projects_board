@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="scarlet" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FF243F" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#FF243F" stop-opacity=".8"/>
+      <stop offset=".76" stop-color="#FF5368" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#FF243F" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="crimson" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#D80E3E" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#F21D48" stop-opacity=".76"/>
+      <stop offset=".82" stop-color="#FF6377" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#D80E3E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FF6679" stop-opacity="0"/>
+      <stop offset=".34" stop-color="#FF6679" stop-opacity=".72"/>
+      <stop offset=".78" stop-color="#FF9A9F" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#FF6679" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round">
+    <path d="M37-18 33 83" stroke="url(#scarlet)" stroke-width="2.5"/>
+    <path d="M82 201 78 330" stroke="url(#crimson)" stroke-width="2"/>
+    <path d="M119-35 115 24" stroke="url(#rose)" stroke-width="1.5"/>
+    <path d="M158 68 154 187" stroke="url(#scarlet)" stroke-width="2"/>
+    <path d="M196 309 192 425" stroke="url(#crimson)" stroke-width="2.5"/>
+    <path d="M232-22 228 68" stroke="url(#rose)" stroke-width="1.5"/>
+    <path d="M271 157 267 289" stroke="url(#scarlet)" stroke-width="2"/>
+    <path d="M306 365 302 508" stroke="url(#crimson)" stroke-width="2"/>
+    <path d="M348 31 344 105" stroke="url(#rose)" stroke-width="1.5"/>
+    <path d="M383 234 379 354" stroke="url(#scarlet)" stroke-width="2.5"/>
+    <path d="M421-28 417 33" stroke="url(#crimson)" stroke-width="2"/>
+    <path d="M459 102 455 224" stroke="url(#rose)" stroke-width="1.5"/>
+    <path d="M496 330 492 473" stroke="url(#scarlet)" stroke-width="2"/>
+    <path d="M533 15 529 93" stroke="url(#crimson)" stroke-width="2"/>
+    <path d="M571 190 567 328" stroke="url(#rose)" stroke-width="2.5"/>
+    <path d="M609-30 605 43" stroke="url(#scarlet)" stroke-width="1.5"/>
+    <path d="M646 91 642 203" stroke="url(#crimson)" stroke-width="2"/>
+    <path d="M684 287 680 424" stroke="url(#rose)" stroke-width="2"/>
+    <path d="M721-16 717 53" stroke="url(#scarlet)" stroke-width="1.5"/>
+    <path d="M758 147 754 263" stroke="url(#crimson)" stroke-width="2.5"/>
+    <path d="M796 344 792 490" stroke="url(#rose)" stroke-width="2"/>
+    <path d="M833 25 829 126" stroke="url(#scarlet)" stroke-width="1.5"/>
+    <path d="M872 212 868 346" stroke="url(#crimson)" stroke-width="2"/>
+    <path d="M916-24 912 58" stroke="url(#rose)" stroke-width="2"/>
+    <path d="M55 427 52 516" stroke="url(#crimson)" stroke-width="1.5"/>
+    <path d="M145 389 142 493" stroke="url(#scarlet)" stroke-width="1.5"/>
+    <path d="M247 454 244 533" stroke="url(#rose)" stroke-width="1.5"/>
+    <path d="M332 118 329 196" stroke="url(#crimson)" stroke-width="1.5"/>
+    <path d="M447 419 444 530" stroke="url(#scarlet)" stroke-width="1.5"/>
+    <path d="M552 438 549 516" stroke="url(#rose)" stroke-width="1.5"/>
+    <path d="M665 18 662 73" stroke="url(#crimson)" stroke-width="1.5"/>
+    <path d="M780-27 777 47" stroke="url(#scarlet)" stroke-width="1.5"/>
+    <path d="M896 407 893 510" stroke="url(#rose)" stroke-width="1.5"/>
+  </g>
+  <g>
+    <circle cx="33" cy="83" r="2" fill="#FF4159" fill-opacity=".85"/>
+    <circle cx="154" cy="187" r="2" fill="#FF6A7E" fill-opacity=".82"/>
+    <circle cx="267" cy="289" r="2" fill="#FF334F" fill-opacity=".82"/>
+    <circle cx="379" cy="354" r="2" fill="#FF8491" fill-opacity=".8"/>
+    <circle cx="492" cy="473" r="2" fill="#FF4159" fill-opacity=".8"/>
+    <circle cx="567" cy="328" r="2" fill="#FF6A7E" fill-opacity=".82"/>
+    <circle cx="680" cy="424" r="2" fill="#FF334F" fill-opacity=".82"/>
+    <circle cx="754" cy="263" r="2" fill="#FF8491" fill-opacity=".8"/>
+    <circle cx="868" cy="346" r="2" fill="#FF4159" fill-opacity=".82"/>
+  </g>
+</svg>

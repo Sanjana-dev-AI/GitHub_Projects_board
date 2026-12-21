@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="night" x1="120" y1="0" x2="1740" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#131B32"/>
+      <stop offset=".52" stop-color="#292A50"/>
+      <stop offset="1" stop-color="#123C43"/>
+    </linearGradient>
+    <radialGradient id="glowViolet" cx="0" cy="0" r="1" gradientTransform="matrix(540 306 -422 746 1191 211)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D2A9FF" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#D2A9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMint" cx="0" cy="0" r="1" gradientTransform="matrix(554 342 -352 571 390 774)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8AE8C2" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#8AE8C2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRose" cx="0" cy="0" r="1" gradientTransform="matrix(390 270 -319 461 1711 698)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB6A1" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#FFB6A1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="planet" x1="1266" y1="102" x2="1618" y2="514" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE3B5"/>
+      <stop offset=".48" stop-color="#F2B8D7"/>
+      <stop offset="1" stop-color="#A8B9F0"/>
+    </linearGradient>
+    <linearGradient id="aurora" x1="215" y1="54" x2="1710" y2="485" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9AF0D1" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#A5EAD7" stop-opacity=".7"/>
+      <stop offset=".72" stop-color="#C9A6FF" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#FFB5B4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="horizon" x1="940" y1="626" x2="976" y2="1038" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D2B9EA" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#8DD6C3" stop-opacity=".12"/>
+    </linearGradient>
+    <pattern id="starfield" width="162" height="142" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="24" r="1.5" fill="#FFF" fill-opacity=".72"/>
+      <circle cx="116" cy="57" r="1" fill="#D6F4E9" fill-opacity=".76"/>
+      <circle cx="66" cy="119" r="1.4" fill="#FFDCC8" fill-opacity=".65"/>
+      <circle cx="151" cy="131" r=".8" fill="#FFF" fill-opacity=".78"/>
+    </pattern>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="planetShadow" x="1160" y="46" width="542" height="560" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="18"/>
+      <feGaussianBlur stdDeviation="22"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.02 0 0 0 0 0.03 0 0 0 0 0.12 0 0 0 .4 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+    <clipPath id="canvas">
+      <path d="M0 0h1920v1080H0z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#canvas)">
+    <path fill="url(#night)" d="M0 0h1920v1080H0z"/>
+    <path fill="url(#glowViolet)" d="M0 0h1920v1080H0z"/>
+    <path fill="url(#glowMint)" d="M0 0h1920v1080H0z"/>
+    <path fill="url(#glowRose)" d="M0 0h1920v1080H0z"/>
+    <path fill="url(#starfield)" opacity=".72" d="M0 0h1920v1080H0z"/>
+    <ellipse cx="911" cy="209" fill="url(#aurora)" opacity=".55" rx="818" ry="138" transform="rotate(-11 911 209)" filter="url(#softGlow)"/>
+    <path d="M-104 414C174 111 432 85 654 231c199 131 315 151 497 48 183-104 362-244 736-142" stroke="url(#aurora)" stroke-width="92" stroke-linecap="round" opacity=".28"/>
+    <path d="M-84 377C185 130 421 115 640 249c192 118 321 149 507 40 177-103 374-230 737-134" stroke="url(#aurora)" stroke-width="3" opacity=".8"/>
+    <path d="M33 454C260 256 448 225 644 335c186 104 339 146 519 47 165-90 345-209 633-147" stroke="#E1C5FF" stroke-opacity=".35" stroke-width="2"/>
+    <circle cx="1442" cy="286" r="270" fill="#D6B2FF" fill-opacity=".2" filter="url(#softGlow)"/>
+    <g filter="url(#planetShadow)">
+      <circle cx="1439" cy="281" r="196" fill="url(#planet)"/>
+      <path d="M1284 185c44-59 111-97 187-100-67 41-110 108-120 186-8 58 8 113 40 157-121-19-207-132-192-254 4-32 15-63 31-89 10 34 29 68 54 100Z" fill="#FFF4E7" fill-opacity=".27"/>
+      <path d="M1247 337c92 61 227 91 376 66" stroke="#FFF" stroke-opacity=".54" stroke-width="2"/>
+      <path d="M1262 381c95 52 214 76 336 53" stroke="#FFF" stroke-opacity=".34" stroke-width="2"/>
+    </g>
+    <ellipse cx="1437" cy="302" rx="325" ry="86" transform="rotate(-18 1437 302)" stroke="#F3E2FF" stroke-opacity=".76" stroke-width="3"/>
+    <ellipse cx="1437" cy="302" rx="350" ry="104" transform="rotate(-18 1437 302)" stroke="#BEEFE2" stroke-opacity=".28" stroke-width="1.5"/>
+    <path d="M0 736c219-116 415-145 619-76 205 70 312 153 526 122 217-31 426-194 775-121v419H0V736Z" fill="url(#horizon)"/>
+    <path d="M0 837c195-87 388-96 584-38 205 61 363 147 565 120 242-33 470-141 771-110v271H0V837Z" fill="#17283C" fill-opacity=".32"/>
+    <path d="M0 903c225-74 438-58 635 8 209 70 366 101 561 67 224-39 445-98 724-63" stroke="#BDE9D9" stroke-opacity=".3" stroke-width="2"/>
+    <path d="M0 970c217-57 410-42 609 12 238 65 383 76 579 42 233-41 460-76 732-46" stroke="#DDBEFF" stroke-opacity=".22" stroke-width="2"/>
+    <g fill="#FFF">
+      <circle cx="249" cy="238" r="3" fill-opacity=".82"/>
+      <circle cx="779" cy="119" r="2" fill-opacity=".72"/>
+      <circle cx="1047" cy="490" r="3" fill-opacity=".84"/>
+      <circle cx="1720" cy="544" r="2" fill-opacity=".78"/>
+      <circle cx="365" cy="620" r="2.5" fill-opacity=".72"/>
+      <circle cx="1656" cy="842" r="2.5" fill-opacity=".64"/>
+    </g>
+    <path d="m1047 469 6 15 16 1-12 10 4 15-14-9-13 9 4-15-12-10 15-1 6-15Z" fill="#FFF1C8" fill-opacity=".9"/>
+    <path d="m365 596 4 11 12 1-9 7 3 12-10-7-10 7 3-12-9-7 12-1 4-11Z" fill="#D8FFEF" fill-opacity=".83"/>
+  </g>
+</svg>
