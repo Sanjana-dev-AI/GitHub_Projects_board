@@ -22,10 +22,12 @@ const emptyState = document.querySelector("#empty-state");
 const appNotice = document.querySelector("#app-notice");
 const appNoticeMessage = document.querySelector("#app-notice-message");
 const addProjectButton = document.querySelector("#add-project-button");
+const downloadProjectsButton = document.querySelector("#download-projects-button");
 const dialog = document.querySelector("#project-dialog");
 const form = document.querySelector("#project-form");
 
 const storageKey = "sanjana-portfolio-projects-v1";
+const sharedProjectsUrl = "projects.json";
 const hasConfiguredPassphrase = typeof window.PORTFOLIO_OWNER_PASSPHRASE === "string" &&
   window.PORTFOLIO_OWNER_PASSPHRASE.length > 0;
 const ownerPassphrase = hasConfiguredPassphrase ? window.PORTFOLIO_OWNER_PASSPHRASE : "X";
@@ -71,7 +73,55 @@ function persistProjects(nextProjects) {
   }
 }
 
-function loadProjects() {
+function exportSharedProjects(nextProjects) {
+  const blob = new Blob(
+    [`${JSON.stringify(nextProjects, null, 2)}\n`],
+    { type: "application/json" }
+  );
+  const downloadUrl = URL.createObjectURL(blob);
+  const downloadLink = document.createElement("a");
+  downloadLink.href = downloadUrl;
+  downloadLink.download = "projects.json";
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+  downloadLink.remove();
+  URL.revokeObjectURL(downloadUrl);
+}
+
+async function loadProjects() {
+  try {
+    const response = await fetch(`${sharedProjectsUrl}?v=${Date.now()}`, {
+      cache: "no-store",
+    });
+    if (!response.ok) throw new Error(`Could not load shared projects (${response.status}).`);
+
+    const sharedProjects = await response.json();
+    if (!isValidProjectList(sharedProjects)) {
+      throw new TypeError("Shared project data has an invalid format.");
+    }
+
+    let combinedProjects = sharedProjects;
+    try {
+      const cachedValue = window.localStorage.getItem(storageKey);
+      if (cachedValue !== null) {
+        const cachedProjects = JSON.parse(cachedValue);
+        if (isValidProjectList(cachedProjects)) {
+          const sharedIds = new Set(sharedProjects.map((project) => project.id));
+          const locallyAddedProjects = cachedProjects.filter((project) => !sharedIds.has(project.id));
+          combinedProjects = [...sharedProjects, ...locallyAddedProjects];
+        }
+      }
+    } catch (cacheError) {
+      console.warn("Could not merge cached projects with the shared project list.", cacheError);
+    }
+
+    projects = combinedProjects;
+    persistProjects(projects);
+    return;
+  } catch (error) {
+    console.warn("Could not load shared projects. Falling back to browser storage.", error);
+  }
+
   try {
     const storedProjects = window.localStorage.getItem(storageKey);
     if (storedProjects === null) {
@@ -199,6 +249,7 @@ function renderProjects() {
   emptyState.hidden = visibleProjects.length !== 0;
   projectCount.textContent = `${String(projects.length).padStart(2, "0")} ${projects.length === 1 ? "PROJECT" : "PROJECTS"}`;
   addProjectButton.hidden = !ownerToolsUnlocked;
+  downloadProjectsButton.hidden = !ownerToolsUnlocked;
   updateCarouselControls();
 }
 
@@ -249,7 +300,11 @@ function saveProject(event) {
   activeCategory = "All";
   searchInput.value = "";
   dialog.close();
-  showNotice(editingProjectId ? "Project updated." : "Project added.", "success");
+  exportSharedProjects(nextProjects);
+  showNotice(
+    `${editingProjectId ? "Project updated." : "Project added."} Downloaded projects.json: replace the repository's projects.json with this file and redeploy.`,
+    "success"
+  );
   editingProjectId = null;
   renderProjects();
 }
@@ -261,7 +316,8 @@ function deleteProject(projectId) {
   const nextProjects = projects.filter((item) => item.id !== projectId);
   if (!persistProjects(nextProjects)) return;
   projects = nextProjects;
-  showNotice("Project deleted.", "success");
+  exportSharedProjects(nextProjects);
+  showNotice("Project deleted. Downloaded projects.json: replace the repository file and redeploy.", "success");
   renderProjects();
 }
 
@@ -309,6 +365,11 @@ projectGrid.addEventListener("click", (event) => {
 addProjectButton.addEventListener("click", () => {
   if (ownerToolsUnlocked) openProjectDialog();
 });
+downloadProjectsButton.addEventListener("click", () => {
+  if (!ownerToolsUnlocked) return;
+  exportSharedProjects(projects);
+  showNotice("Downloaded projects.json. Replace the repository file, commit, and redeploy.", "success");
+});
 document.querySelector("#close-dialog-button").addEventListener("click", () => dialog.close());
 document.querySelector("#cancel-dialog-button").addEventListener("click", () => dialog.close());
 form.addEventListener("submit", (event) => void saveProject(event));
@@ -320,11 +381,15 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-loadProjects();
-renderProjects();
-if (!hasConfiguredPassphrase) {
-  showNotice("Passphrase config is missing. Run node .\\build-config.js before serving the site.", "error");
+async function initializePortfolio() {
+  await loadProjects();
+  renderProjects();
+  if (!hasConfiguredPassphrase) {
+    showNotice("Passphrase config is missing. Run node .\\build-config.js before serving the site.", "error");
+  }
 }
+
+initializePortfolio();
 
 window.addEventListener("storage", (event) => {
   if (event.key !== storageKey || event.newValue === null) return;

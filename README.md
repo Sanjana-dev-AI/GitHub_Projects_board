@@ -8,7 +8,8 @@ published as a static site with GitHub Pages.
 
 - Browse, search, and filter the project collection.
 - Add, edit, and remove projects with the owner tools.
-- Save project changes in the current browser using `localStorage`.
+- Load the shared project list from `projects.json`.
+- Cache project changes locally with `localStorage` as an offline fallback.
 - Deploy automatically to GitHub Pages from the `main` branch.
 
 ## Getting started
@@ -65,9 +66,12 @@ tools disabled.
 ## Owner tools and data
 
 Enter the configured passphrase in the project search field to unlock the
-owner tools for the current browser session. Projects added or changed through
-those tools are saved only in that browser's local storage; they are not
-automatically shared with other visitors or devices.
+owner tools for the current browser session. The public project list is loaded
+from `projects.json`, so every visitor and device sees the same deployed list.
+
+When a project is added, edited, or deleted, the site downloads an updated
+`projects.json` file. Replace the repository's `projects.json` with that download
+and push it to `main` to publish the change to the phone and all other devices.
 
 **Security note:** this is a static, client-side portfolio. The passphrase is
 included in the generated browser configuration and can be inspected by site
@@ -81,10 +85,12 @@ access to a backend.
 | --- | --- |
 | `index.html` | Portfolio page and project editor dialog |
 | `styles.css` | Responsive visual styles |
-| `app.js` | Project rendering, filtering, and browser-local editing |
+| `app.js` | Project rendering, filtering, and shared/project editor behavior |
+| `projects.json` | Shared project list served to every device |
 | `build-config.js` | Generates `config.js` from the local `.env` file |
 | `.github/workflows/deploy.yml` | GitHub Pages build and deployment workflow |
 | `supabase-setup.sql` | SQL schema and policies for a possible Supabase-backed setup |
 
-The current front end stores projects in browser local storage. Running
-`supabase-setup.sql` alone does not connect the site to Supabase.
+The public project list is maintained through `projects.json`. Browser local
+storage is only a fallback/cache and does not replace the repository-backed
+list. Running `supabase-setup.sql` alone does not connect the site to Supabase.
