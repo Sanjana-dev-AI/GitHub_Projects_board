@@ -1,5 +1,4 @@
-
-name: Deploy Wander_AI
+name: Deploy portfolio
 
 on:
   push:
@@ -18,16 +17,15 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - name: Generate browser config
+        env:
+          OWNER_PASSPHRASE: ${{ secrets.OWNER_PASSPHRASE }}
+        run: |
+          node -e 'const fs=require("fs"); const value=process.env.OWNER_PASSPHRASE; if (!value) throw new Error("Set the OWNER_PASSPHRASE Actions secret."); fs.writeFileSync("config.js", "window.PORTFOLIO_OWNER_PASSPHRASE = " + JSON.stringify(value) + ";\n");'
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
@@ -35,11 +33,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     runs-on: ubuntu-latest
     needs: build
-
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
