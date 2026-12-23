@@ -99,23 +99,7 @@ async function loadProjects() {
     if (!isValidProjectList(sharedProjects)) {
       throw new TypeError("Shared project data has an invalid format.");
     }
-
-    let combinedProjects = sharedProjects;
-    try {
-      const cachedValue = window.localStorage.getItem(storageKey);
-      if (cachedValue !== null) {
-        const cachedProjects = JSON.parse(cachedValue);
-        if (isValidProjectList(cachedProjects)) {
-          const sharedIds = new Set(sharedProjects.map((project) => project.id));
-          const locallyAddedProjects = cachedProjects.filter((project) => !sharedIds.has(project.id));
-          combinedProjects = [...sharedProjects, ...locallyAddedProjects];
-        }
-      }
-    } catch (cacheError) {
-      console.warn("Could not merge cached projects with the shared project list.", cacheError);
-    }
-
-    projects = combinedProjects;
+    projects = sharedProjects;
     persistProjects(projects);
     return;
   } catch (error) {
